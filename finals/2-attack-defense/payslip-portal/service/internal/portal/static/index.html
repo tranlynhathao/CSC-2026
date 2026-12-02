@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Payslip self-service</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Payslip self-service home">Payslip self-service</a>
+        <div id="account" class="account" hidden>
+          <span id="account-name" class="account-name"></span>
+          <span id="account-role" class="role"></span>
+          <button id="logout-button" class="button button-quiet" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="auth-view" class="auth-layout" hidden>
+          <div class="auth-content">
+            <div class="auth-page-title">
+              <h1>Employee access</h1>
+              <p>Sign in to your payroll account.</p>
+            </div>
+            <div class="card auth-card">
+              <div class="auth-tabs" role="group" aria-label="Account access">
+                <button id="login-tab" class="auth-tab active" type="button" aria-pressed="true" aria-controls="login-form">Sign in</button>
+                <button id="register-tab" class="auth-tab" type="button" aria-pressed="false" aria-controls="register-form">Create account</button>
+              </div>
+              <form id="login-form" class="form" autocomplete="on">
+                <label for="login-email">Work email</label>
+                <input id="login-email" name="email" type="email" autocomplete="username" required>
+                <label for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="button button-primary full-width" type="submit">Sign in</button>
+                <p id="login-status" class="message" role="status" aria-live="polite"></p>
+              </form>
+              <form id="register-form" class="form" autocomplete="on" hidden>
+                <label for="register-name">Full name</label>
+                <input id="register-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+                <label for="register-email">Work email</label>
+                <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                <label for="register-password">Password</label>
+                <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+                <button class="button button-primary full-width" type="submit">Create account</button>
+                <p id="register-status" class="message" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <div id="app-view" class="workspace" hidden>
+          <aside class="sidebar">
+            <p class="sidebar-label">Employee services</p>
+            <nav id="section-nav" class="section-nav" aria-label="Payroll sections">
+              <button class="nav-link active" data-section="overview" type="button" aria-controls="section-overview" aria-current="page">Overview</button>
+              <button class="nav-link" data-section="payslips" type="button" aria-controls="section-payslips">Payslips</button>
+              <button class="nav-link" data-section="deductions" type="button" aria-controls="section-deductions">Deductions</button>
+              <button class="nav-link" data-section="calendar" type="button" aria-controls="section-calendar">Pay calendar</button>
+              <button class="nav-link" data-section="account" type="button" aria-controls="section-account">Account &amp; help</button>
+              <button id="hr-nav-link" class="nav-link" data-section="hr" type="button" aria-controls="hr-section" hidden>HR templates</button>
+            </nav>
+          </aside>
+
+          <div class="workspace-content">
+            <div class="workspace-topline">
+              <span>Payroll / <span id="current-section-name">Overview</span></span>
+              <span id="today-label"></span>
+            </div>
+
+            <section id="section-overview" class="content-section" aria-labelledby="overview-title">
+              <div class="section-heading">
+                <h1 id="overview-title">Payroll overview</h1>
+                <button class="button button-primary" type="button" data-open-section="payslips">View payslips</button>
+              </div>
+              <p id="overview-error" class="message error" role="status" aria-live="polite" hidden></p>
+
+              <div class="summary-grid">
+                <article class="card summary-card summary-card-primary">
+                  <span class="summary-label">Latest net pay</span>
+                  <strong id="latest-net" class="summary-value">—</strong>
+                  <span id="latest-period" class="summary-detail">Most recent pay period</span>
+                </article>
+                <article class="card summary-card">
+                  <span class="summary-label">Year-to-date gross</span>
+                  <strong id="ytd-gross" class="summary-value">—</strong>
+                  <span class="summary-detail">Before deductions</span>
+                </article>
+                <article class="card summary-card">
+                  <span class="summary-label">Year-to-date deductions</span>
+                  <strong id="ytd-deductions" class="summary-value">—</strong>
+                  <span class="summary-detail">Total withheld</span>
+                </article>
+              </div>
+
+              <div class="overview-grid">
+                <section class="card panel" aria-labelledby="recent-pay-title">
+                  <div class="panel-heading">
+                    <h2 id="recent-pay-title">Recent payslips</h2>
+                    <button class="text-button" type="button" data-open-section="payslips">View all</button>
+                  </div>
+                  <div id="recent-pay-list" class="record-list"><p class="empty-state">Loading payroll records…</p></div>
+                </section>
+                <section class="card panel" aria-labelledby="upcoming-pay-title">
+                  <div class="panel-heading">
+                    <h2 id="upcoming-pay-title">Pay calendar</h2>
+                    <button class="text-button" type="button" data-open-section="calendar">Full calendar</button>
+                  </div>
+                  <div id="upcoming-pay-list" class="record-list"><p class="empty-state">Loading pay dates…</p></div>
+                </section>
+              </div>
+            </section>
+
+            <section id="section-payslips" class="content-section" aria-labelledby="payslips-title" hidden>
+              <div class="section-heading">
+                <h1 id="payslips-title">Payslips</h1>
+              </div>
+              <section class="card panel" aria-labelledby="preview-title">
+                <div class="panel-heading preview-heading">
+                  <h2 id="preview-title">Payslip preview</h2>
+                  <button id="employee-preview-button" class="button button-primary" type="button">Preview latest payslip</button>
+                </div>
+                <p id="employee-preview-status" class="message" role="status" aria-live="polite"></p>
+                <div id="employee-pdf-panel" class="pdf-panel" hidden>
+                  <div class="pdf-toolbar">
+                    <strong id="employee-pdf-title">Payslip preview</strong>
+                    <a id="employee-pdf-link" class="button button-outline" target="_blank" rel="noopener">Open PDF</a>
+                  </div>
+                  <iframe id="employee-pdf-frame" title="Your payslip preview"></iframe>
+                </div>
+              </section>
+              <section class="card panel" aria-labelledby="history-title">
+                <div class="panel-heading">
+                  <h2 id="history-title">Pay history</h2>
+                  <label class="history-filter" for="history-year">Year
+                    <select id="history-year" name="year">
+                      <option value="">All years</option>
+                    </select>
+                  </label>
+                </div>
+                <p id="pay-history-error" class="message error" role="status" aria-live="polite" hidden></p>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Pay period</th>
+                        <th scope="col">Paid on</th>
+                        <th scope="col" class="numeric">Gross</th>
+                        <th scope="col" class="numeric">Deductions</th>
+                        <th scope="col" class="numeric">Net</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Payslip</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pay-history-body">
+                      <tr><td colspan="7" class="empty-state">Loading pay history…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+
+            <section id="section-deductions" class="content-section" aria-labelledby="deductions-title" hidden>
+              <div class="section-heading">
+                <h1 id="deductions-title">Deductions</h1>
+              </div>
+              <p id="deductions-error" class="message error" role="status" aria-live="polite" hidden></p>
+              <div class="summary-grid summary-grid-two">
+                <article class="card summary-card">
+                  <span class="summary-label">Year-to-date deductions</span>
+                  <strong id="deductions-ytd" class="summary-value">—</strong>
+                  <span class="summary-detail">Total withheld</span>
+                </article>
+                <article class="card summary-card">
+                  <span class="summary-label">Year-to-date net pay</span>
+                  <strong id="ytd-net" class="summary-value">—</strong>
+                  <span class="summary-detail">After deductions</span>
+                </article>
+              </div>
+              <section class="card panel" aria-labelledby="breakdown-title">
+                <div class="panel-heading">
+                  <h2 id="breakdown-title">Deduction breakdown</h2>
+                </div>
+                <div id="deduction-breakdown" class="detail-list"><p class="empty-state">Loading deductions…</p></div>
+              </section>
+            </section>
+
+            <section id="section-calendar" class="content-section" aria-labelledby="calendar-title" hidden>
+              <div class="section-heading">
+                <h1 id="calendar-title">Pay calendar</h1>
+              </div>
+              <p id="calendar-error" class="message error" role="status" aria-live="polite" hidden></p>
+              <section class="card panel" aria-labelledby="calendar-list-title">
+                <div class="panel-heading">
+                  <h2 id="calendar-list-title">Upcoming dates</h2>
+                </div>
+                <div id="calendar-list" class="calendar-list"><p class="empty-state">Loading pay dates…</p></div>
+              </section>
+            </section>
+
+            <section id="section-account" class="content-section" aria-labelledby="account-title" hidden>
+              <div class="section-heading">
+                <h1 id="account-title">Account &amp; help</h1>
+              </div>
+              <p id="profile-error" class="message error" role="status" aria-live="polite" hidden></p>
+              <div class="overview-grid">
+                <section class="card panel" aria-labelledby="profile-title">
+                  <div class="panel-heading">
+                    <h2 id="profile-title">Employee profile</h2>
+                  </div>
+                  <dl class="profile-list">
+                    <div>
+                      <dt>Name</dt>
+                      <dd id="profile-name">—</dd>
+                    </div>
+                    <div>
+                      <dt>Work email</dt>
+                      <dd id="profile-email">—</dd>
+                    </div>
+                    <div>
+                      <dt>Employee number</dt>
+                      <dd id="profile-number">—</dd>
+                    </div>
+                    <div>
+                      <dt>Department</dt>
+                      <dd id="profile-department">—</dd>
+                    </div>
+                    <div>
+                      <dt>Pay schedule</dt>
+                      <dd id="profile-schedule">—</dd>
+                    </div>
+                    <div>
+                      <dt>Work location</dt>
+                      <dd id="profile-location">—</dd>
+                    </div>
+                  </dl>
+                </section>
+                <section class="card panel help-panel" aria-labelledby="help-title">
+                  <div class="panel-heading">
+                    <h2 id="help-title">Payroll support</h2>
+                  </div>
+                  <p>If a payslip amount or employee detail looks incorrect, contact your HR or payroll team through your usual internal support channel.</p>
+                  <p>For a copy of a payslip, use the preview tool in the Payslips section.</p>
+                  <button class="button button-outline" type="button" data-open-section="payslips">Go to payslips</button>
+                </section>
+              </div>
+              <section class="card panel" aria-labelledby="contact-title">
+                <div class="panel-heading">
+                  <h2 id="contact-title">Contact details</h2>
+                </div>
+                <form id="contact-form" class="contact-form">
+                  <div class="contact-fields">
+                    <div>
+                      <label for="contact-phone">Phone number</label>
+                      <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="32">
+                    </div>
+                    <div>
+                      <label for="contact-address">Mailing address</label>
+                      <input id="contact-address" name="mailing_address" type="text" autocomplete="street-address" maxlength="160">
+                    </div>
+                  </div>
+                  <div class="contact-actions">
+                    <p id="contact-status" class="message" role="status" aria-live="polite"></p>
+                    <button class="button button-primary" type="submit">Save contact details</button>
+                  </div>
+                </form>
+              </section>
+            </section>
+
+            <section id="hr-section" class="content-section" aria-labelledby="template-title" hidden>
+              <div class="section-heading">
+                <h1 id="template-title">Payslip template</h1>
+                <span class="access-tag">HR access</span>
+              </div>
+              <div class="card panel editor-panel">
+                <div class="editor-help">
+                  <strong>HR access reference</strong>
+                  <code id="hr-flag">—</code>
+                </div>
+                <div class="editor-help">
+                  <strong>Available placeholders</strong>
+                  <span><code>{{.Employee.Name}}</code> <code>{{.Payslip.NetPay}}</code> <code>{{.Document.Title}}</code></span>
+                </div>
+                <label class="editor-label" for="template-editor">Template HTML</label>
+                <textarea id="template-editor" spellcheck="false" rows="15" aria-describedby="editor-help-text"></textarea>
+                <p id="editor-help-text" class="field-help">Preview a sample for the next pay period before saving the template.</p>
+                <div class="editor-actions">
+                  <button id="template-preview-button" class="button button-outline" type="button">Preview draft</button>
+                  <button id="template-save-button" class="button button-primary" type="button">Save template</button>
+                </div>
+                <p id="template-status" class="message" role="status" aria-live="polite"></p>
+                <div id="hr-pdf-panel" class="pdf-panel" hidden>
+                  <div class="pdf-toolbar">
+                    <strong>Draft preview</strong>
+                    <a id="hr-pdf-link" class="button button-outline" target="_blank" rel="noopener">Open PDF</a>
+                  </div>
+                  <iframe id="hr-pdf-frame" title="Draft payslip preview"></iframe>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

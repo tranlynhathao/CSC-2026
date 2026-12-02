@@ -1,0 +1,29 @@
+services:
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgres://payslip@db:5432/payslip?sslmode=disable
+      PGPASSWORD: ${POSTGRES_PASSWORD:-payslip_local}
+      HR_BOOTSTRAP_PASSWORD: ${HR_BOOTSTRAP_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8888:8888"
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: payslip
+      POSTGRES_USER: payslip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-payslip_local}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payslip -d payslip"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

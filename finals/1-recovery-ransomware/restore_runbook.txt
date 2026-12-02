@@ -1,0 +1,65 @@
+# restore-runbook.txt
+# Enter this at every prompt: CSCV2026{1s_7h15_h4rd_3n0ugh_1081b3dea8d03248f94ec69a6a6778ce}
+
+# ===== edge-proxy  172.16.102.102  (root) =====
+/opt/debug/gdb /usr/sbin/nginx
+/opt/debug/gdb /etc/nginx/nginx.conf
+/opt/debug/gdb /etc/nginx/mime.types
+/opt/debug/gdb /var/www/cms/index.html
+systemctl start nginx
+
+# ===== gitea  172.16.102.103  (root) =====
+/opt/debug/gdb /usr/local/bin/gitea
+/opt/debug/gdb /etc/gitea/app.ini
+/opt/debug/gdb /etc/nginx/nginx.conf
+/opt/debug/gdb /opt/ctf/gitea-init/init.sh
+/opt/debug/gdb /var/lib/gitea/data/jwt/private.pem
+/opt/debug/gdb /shared/secrets/env/gitea.env
+/opt/debug/gdb /shared/secrets/ci-dev.pat
+/opt/debug/gdb /shared/secrets/gitea-ci-bot.token
+/opt/debug/gdb /shared/secrets/act-runner-registration.token
+/opt/debug/gdb /shared/secrets/stage2-age-identity.key
+systemctl start gitea
+systemctl start nginx
+
+# ===== ci-runner  172.16.102.104  (root) =====
+/opt/debug/gdb /usr/local/bin/act_runner
+/opt/debug/gdb /usr/local/bin/act_runner-entry.sh
+/opt/debug/gdb /etc/actrunner/config.yaml
+/opt/debug/gdb /var/lib/actrunner/.runner
+/opt/debug/gdb /shared/secrets/act-runner-registration.token
+systemctl start act_runner
+
+# ===== jenkins  172.16.102.105  (root) =====
+/opt/debug/gdb /usr/share/jenkins/jenkins.war
+/opt/debug/gdb /var/lib/jenkins/casc.yaml
+/opt/debug/gdb /var/lib/jenkins/config.xml
+/opt/debug/gdb /var/lib/jenkins/secret.key
+/opt/debug/gdb /var/lib/jenkins/identity.key.enc
+/opt/debug/gdb /var/lib/jenkins/scriptApproval.xml
+/opt/debug/gdb /var/lib/jenkins/plugins.txt
+/opt/debug/gdb /var/lib/jenkins/init.groovy.d/01-deploy-production.groovy
+/opt/debug/gdb /var/lib/jenkins/init.groovy.d/02-stage3a-credential.groovy
+/opt/debug/gdb /var/lib/jenkins/jobs/deploy-production/config.xml
+/opt/debug/gdb /etc/systemd/system/jenkins.service
+/opt/debug/gdb /shared/secrets/env/jenkins.env
+systemctl daemon-reload
+systemctl start jenkins
+
+# ===== dns-ops  172.16.102.109  (root) =====
+/opt/debug/gdb /usr/sbin/unbound
+/opt/debug/gdb /etc/unbound/unbound.conf
+/opt/debug/gdb /etc/unbound/unbound.conf.d/megacorp.conf
+/opt/debug/gdb /etc/unbound/unbound_server.key
+/opt/debug/gdb /etc/unbound/unbound_server.pem
+/opt/debug/gdb /etc/unbound/unbound_control.key
+/opt/debug/gdb /etc/unbound/unbound_control.pem
+systemctl start unbound
+
+# ===== web-app  172.16.102.111  (root) =====
+/opt/debug/gdb /opt/payslip/payslip
+/opt/debug/gdb /opt/payslip/rules/current.go
+/opt/debug/gdb /opt/payslip/compose.yaml
+/opt/debug/gdb /opt/payslip/Dockerfile
+/opt/debug/gdb /opt/payslip/README.md
+cd /opt/payslip && docker compose up -d
