@@ -1,0 +1,27 @@
+{
+  "httpPort": 5488,
+  "store": {
+    "provider": "fs"
+  },
+  "logger": {
+    "console": {
+      "transport": "console",
+      "level": "info"
+    }
+  },
+  "extensions": {
+    "authentication": {
+      "cookieSession": {
+        "secret": "doi-secret-nay-di"
+      },
+      "admin": {
+        "username": "admin",
+        "password": "doi-mat-khau-nay-di"
+      },
+      "enabled": true
+    }
+  },
+  "chrome": {
+    "timeout": 60000
+  }
+}

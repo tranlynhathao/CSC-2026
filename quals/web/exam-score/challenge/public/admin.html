@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import điểm thi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Import điểm thi</h1>
+    <p class="hint">Nạp dữ liệu từ file CSV (Excel: Lưu dưới dạng &rarr; CSV UTF-8)</p>
+
+    <form id="import-form" class="stack">
+      <input type="password" id="admin-key" placeholder="Khóa quản trị" required>
+      <select id="import-type">
+        <option value="mock">Điểm thi thử</option>
+        <option value="graduation">Điểm thi tốt nghiệp</option>
+      </select>
+      <input type="file" id="csv-file" accept=".csv,text/csv" required>
+      <button type="submit" id="import-btn">Import</button>
+    </form>
+
+    <p id="message" class="message" hidden></p>
+
+    <details class="format-help">
+      <summary>Định dạng file CSV</summary>
+      <p>Mỗi dòng là điểm một môn của một thí sinh. Ngày dùng <code>YYYY-MM-DD</code> hoặc <code>DD/MM/YYYY</code>.</p>
+      <p><strong>Điểm thi thử:</strong></p>
+      <pre>id,name,dob,subject,score
+10006,Đỗ Thị Hoa,2008-04-12,Toán,9.5
+10006,Đỗ Thị Hoa,2008-04-12,Ngữ văn,8</pre>
+      <p><strong>Điểm thi tốt nghiệp</strong> (thí sinh phải tồn tại sẵn trong dữ liệu thi thử):</p>
+      <pre>id,school,exam_date,subject,score
+10006,Trường THPT Tân Trào,2026-07-21,Toán,9</pre>
+    </details>
+
+    <p class="back-link"><a href="/">&larr; Về trang tra cứu</a></p>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

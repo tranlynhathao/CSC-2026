@@ -1,0 +1,243 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d6a8f 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  padding: 2rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  color: #1e3a5f;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.hint {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  background: #eef3f6;
+  border-radius: 10px;
+  padding: 0.3rem;
+}
+
+.tab {
+  flex: 1;
+  padding: 0.5rem 0.5rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #4a6a7d;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: #dfe9ee;
+  color: #1e3a5f;
+}
+
+.tab.active {
+  background: #2d6a8f;
+  color: #fff;
+}
+
+#lookup-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#lookup-form input {
+  flex: 1 1 9rem;
+  min-width: 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #223;
+  background: #fff;
+}
+
+#lookup-form input:focus {
+  outline: none;
+  border-color: #2d6a8f;
+  box-shadow: 0 0 0 3px rgba(45, 106, 143, 0.15);
+}
+
+button, .export {
+  padding: 0.65rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: #2d6a8f;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover, .export:hover {
+  background: #1e3a5f;
+}
+
+button:disabled {
+  background: #9ab5c5;
+  cursor: wait;
+}
+
+.message {
+  margin-top: 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+.message.ok {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.stack {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.stack input, .stack select {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+  color: #223;
+}
+
+.format-help {
+  margin-top: 1.25rem;
+  font-size: 0.88rem;
+  color: #445;
+}
+
+.format-help summary {
+  cursor: pointer;
+  color: #2d6a8f;
+}
+
+.format-help pre {
+  background: #f4f8fa;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+}
+
+.back-link {
+  margin-top: 1.25rem;
+  font-size: 0.88rem;
+}
+
+.back-link a {
+  color: #2d6a8f;
+}
+
+#result {
+  margin-top: 1.5rem;
+}
+
+.student-info {
+  background: #f4f8fa;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.label {
+  color: #667;
+}
+
+.scores {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.scores th, .scores td {
+  border: 1px solid #dde5ea;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.scores td:last-child, .scores th:last-child {
+  text-align: right;
+  width: 6rem;
+}
+
+.scores thead th {
+  background: #2d6a8f;
+  color: #fff;
+}
+
+.scores tfoot th {
+  background: #f4f8fa;
+  color: #1e3a5f;
+}
+
+#export-form {
+  margin: 0;
+}
+
+.export {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+}
+
+.email-form {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #cbd5e1;
+  display: grid;
+  gap: 0.5rem;
+}
+.email-form .email-title { margin: 0; font-size: 0.9rem; color: #475569; }
+.email-form input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.email-form .message { margin: 0; }

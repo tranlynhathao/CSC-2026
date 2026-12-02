@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tra cứu điểm thi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Tra cứu điểm thi</h1>
+    <p class="hint">Nhập số báo danh để xem kết quả (mẫu: 10001 – 10005)</p>
+
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab active" data-type="mock">Điểm thi thử</button>
+      <button type="button" class="tab" data-type="graduation">Điểm thi tốt nghiệp</button>
+    </div>
+
+    <form id="lookup-form" autocomplete="off">
+      <input type="text" id="student-id" placeholder="Số báo danh" required>
+      <button type="submit" id="lookup-btn">Xem điểm</button>
+    </form>
+
+    <p id="message" class="message" hidden></p>
+
+    <section id="result" hidden>
+      <div class="student-info">
+        <div><span class="label">Họ và tên:</span> <strong id="r-name"></strong></div>
+        <div><span class="label">Ngày sinh:</span> <span id="r-dob"></span></div>
+        <div><span class="label">Số báo danh:</span> <span id="r-id"></span></div>
+        <div id="r-school-row" hidden><span class="label">Trường thi:</span> <span id="r-school"></span></div>
+        <div id="r-exam-date-row" hidden><span class="label">Ngày thi:</span> <span id="r-exam-date"></span></div>
+      </div>
+
+      <table class="scores">
+        <thead>
+          <tr><th>Môn thi</th><th>Điểm</th></tr>
+        </thead>
+        <tbody id="r-scores"></tbody>
+        <tfoot>
+          <tr><th>Điểm trung bình</th><th id="r-average"></th></tr>
+        </tfoot>
+      </table>
+
+      <form id="export-form" method="POST" action="/api/export">
+        <input type="hidden" name="template" id="export-template">
+        <input type="hidden" name="data" id="export-data">
+        <button type="submit" class="export">Xuất PDF</button>
+      </form>
+
+      <form id="email-form" class="email-form" autocomplete="off">
+        <p class="email-title">Hoặc nhận bảng điểm qua email</p>
+        <input type="text" id="email-name" placeholder="Tên người nhận" required>
+        <input type="email" id="email-to" placeholder="Địa chỉ email" required>
+        <button type="submit" id="email-btn">Gửi về email</button>
+        <p id="email-message" class="message" hidden></p>
+      </form>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

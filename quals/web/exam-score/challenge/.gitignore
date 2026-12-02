@@ -1,0 +1,8 @@
+node_modules/
+runtime/
+release/
+mail-drafts/
+result.pdf
+*.zip
+*.pyc
+__pycache__/

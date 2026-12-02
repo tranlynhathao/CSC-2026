@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: "DejaVu Sans", "Segoe UI", sans-serif;
+      color: #222;
+      font-size: 13px;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 3px double #1e3a5f;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      color: #1e3a5f;
+      font-size: 22px;
+      margin: 0 0 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .header .subtitle {
+      color: #666;
+      font-size: 12px;
+    }
+    .info {
+      margin-bottom: 24px;
+      line-height: 1.9;
+    }
+    .info .label {
+      display: inline-block;
+      width: 130px;
+      color: #555;
+    }
+    .info strong {
+      font-size: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 28px;
+    }
+    th, td {
+      border: 1px solid #b9c6cf;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th:last-child, td:last-child {
+      text-align: right;
+      width: 100px;
+    }
+    thead th {
+      background: #1e3a5f;
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+    tbody tr:nth-child(even) td {
+      background: #f4f8fa;
+    }
+    tfoot th {
+      background: #e8eff3;
+      color: #1e3a5f;
+      font-size: 14px;
+    }
+    .footer {
+      text-align: right;
+      color: #777;
+      font-size: 11px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Phiếu điểm thi thử</h1>
+    <div class="subtitle">Kết quả kỳ thi thử</div>
+  </div>
+
+  <div class="info">
+    <div><span class="label">Họ và tên:</span> <strong>{{name}}</strong></div>
+    <div><span class="label">Ngày sinh:</span> {{dob}}</div>
+    <div><span class="label">Số báo danh:</span> {{id}}</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Môn thi</th>
+        <th>Điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each scores}}
+      <tr>
+        <td>{{subject}}</td>
+        <td>{{score}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>Điểm trung bình</th>
+        <th>{{average}}</th>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="footer">Phiếu được tạo lúc {{generatedAt}}</div>
+</body>
+</html>
